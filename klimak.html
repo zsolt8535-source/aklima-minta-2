@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Klímakereső – A-Klima Kft. (mintaoldal)</title>
+<meta name="description" content="Klímaberendezések keresése típus, márka, kivitel, energiaosztály és ár szerint.">
+<link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+<div class="minta" aria-hidden="true">MINTA</div>
+
+<header>
+  <div class="keret">
+    <a class="logo" href="index.html">A-KLIMA<small>Kft.</small></a>
+    <nav class="fomenu" aria-label="Fő menü"><a href="klimak.html" aria-current="page">Klímakereső</a><a href="katalogusok.html">Katalógusok</a><a href="termekek.html">Akciók és termékek</a><a href="tanacsok.html">Tanácsok</a><a href="index.html#szolgaltatasok">Szolgáltatások</a><a href="index.html#kapcsolat">Kapcsolat</a></nav>
+    <details class="menu"><summary>Menü</summary><nav aria-label="Menü"><ul><li><a href="klimak.html" aria-current="page">Klímakereső</a></li><li><a href="katalogusok.html">Katalógusok</a></li><li><a href="termekek.html">Akciók és termékek</a></li><li><a href="tanacsok.html">Tanácsok</a></li><li><a href="index.html#szolgaltatasok">Szolgáltatások</a></li><li><a href="index.html#kapcsolat">Kapcsolat</a></li></ul></nav></details>
+    <a class="hivas" href="tel:+36702436998" aria-label="Hívás: +36 70 243 6998"><span class="hosszu">+36&nbsp;70&nbsp;243&nbsp;6998</span><span class="rovid">Hívás</span></a>
+  </div>
+</header>
+
+<main id="eleje">
+<div id="lista-nezet">
+  <div class="klfej">
+    <div class="keret">
+      <h1>Klímakereső</h1>
+      <p>Keresse meg a&nbsp;készülékét típusjel vagy név alapján, vagy válogasson márka és&nbsp;jellemzők szerint.</p>
+      <form class="kerso" id="keresourlap" role="search">
+        <input type="search" id="kereses" placeholder="Típus, pl. RAS-25" aria-label="Keresés típus szerint" autocomplete="off">
+        <button class="gomb" type="submit">Keresés</button>
+      </form>
+    </div>
+  </div>
+  <div class="markasor">
+    <div class="keret">
+      <h2>Márka szerint</h2>
+      <div class="markagombok" id="markagombok"></div>
+    </div>
+  </div>
+  <div class="keret katalogus">
+    <button type="button" class="szuro-nyito" id="szuro-nyito" aria-expanded="false" aria-controls="szurok">Szűrők</button>
+    <aside class="szurok" id="szurok" aria-label="Szűrők">
+      <fieldset id="f-kivitel"><legend>Kivitel</legend></fieldset>
+      <fieldset id="f-inverteres"><legend>Működés</legend></fieldset>
+      <fieldset id="f-energia"><legend>Energiaosztály</legend></fieldset>
+      <fieldset><legend>Nettó ár (Ft)</legend>
+        <div class="arsav">
+          <label>Ettől<select id="ar-tol"><option value="0">0</option><option value="50000">50 000</option><option value="100000">100 000</option><option value="150000">150 000</option><option value="200000">200 000</option></select></label>
+          <label>Eddig<select id="ar-ig"><option value="0">nincs határ</option><option value="100000">100 000</option><option value="200000">200 000</option><option value="300000">300 000</option><option value="500000">500 000</option><option value="800000">800 000</option></select></label>
+        </div>
+      </fieldset>
+      <button type="button" class="torles" id="torles">Szűrők törlése</button>
+    </aside>
+    <section id="talalatok" style="padding:0">
+      <div class="talalat-fej">
+        <h2 id="talalatszam" aria-live="polite">Készülékek</h2>
+        <label class="rendez">Sorrend
+          <select id="rendezes">
+            <option value="ar-fel">Ár szerint növekvő</option>
+            <option value="ar-le">Ár szerint csökkenő</option>
+            <option value="marka">Márka szerint</option>
+            <option value="zaj">Legcsendesebb elöl</option>
+            <option value="telj">Kisebb teljesítmény elöl</option>
+            <option value="telj-le">Nagyobb teljesítmény elöl</option>
+          </select>
+        </label>
+      </div>
+      <p class="ar-jegyzet talalat-jegyzet">Az árak a mostani oldalról átvett adatok, frissítendők. Online rendelés nincs.</p>
+      <a class="tovabb" id="marka-katalogus" href="katalogusok.html" hidden></a>
+      <ul class="gepek" id="gepek"></ul>
+      <div class="ures-lista" id="ures" hidden>
+        <p>Nincs a&nbsp;feltételeknek megfelelő készülék. Régebbi típusnál érdemes a&nbsp;gyártói katalógusokban is megnézni, vagy keressen minket telefonon.</p>
+        <div class="adat-gombok"><button type="button" class="gomb" id="ures-torles">Szűrők törlése</button><a class="gomb vilagos" href="katalogusok.html">Gyártói katalógusok</a></div>
+      </div>
+      <noscript><p class="ures-lista">A&nbsp;kereső használatához engedélyezze a&nbsp;JavaScriptet.</p></noscript>
+    </section>
+  </div>
+</div>
+
+<div id="gep-nezet" hidden>
+  <div class="keret adatlap">
+    <a class="vissza" id="a-vissza" href="#lista">← Vissza a&nbsp;listához</a>
+    <div class="adat-fo">
+      <div class="kepdoboz"><img id="a-kep" width="448" height="311" alt=""></div>
+      <div>
+        <p class="marka" id="a-marka"></p>
+        <h1 id="a-nev"></h1>
+        <p class="modell" id="a-modell"></p>
+        <p class="adat-ar" id="a-ar"></p>
+        <p class="ar-jegyzet">Az árak a mostani oldalról átvett adatok, frissítendők.</p>
+        <ul class="adat-cimkek" id="a-cimkek"></ul>
+        <div class="adat-gombok">
+          <a class="gomb" id="a-ajanlat" href="#ajanlat">Ajánlatot kérek</a>
+          <a class="gomb vilagos" id="a-katalogus" href="katalogusok.html">Katalógusok</a>
+        </div>
+      </div>
+    </div>
+    <div class="adat-reszek">
+      <div>
+        <h2>Műszaki adatok</h2>
+        <div id="a-adatok"></div>
+      </div>
+      <div id="a-jellemzo-resz">
+        <h2>Jellemzők</h2>
+        <ul class="jellemzok" id="a-jellemzok"></ul>
+      </div>
+    </div>
+    <div class="ajanlat" id="ajanlat">
+      <div>
+        <h2>Ajánlatot kérek</h2>
+        <p>A&nbsp;kiválasztott készüléket már beírtuk. Ha érdekli az&nbsp;ára vagy a&nbsp;beszerelése, itt kérdezhet róla.</p>
+      </div>
+      <form id="urlap" novalidate>
+        <label class="teljes">Választott berendezés<input type="text" id="berendezes"></label>
+        <label>Név<input type="text" autocomplete="name"></label>
+        <label>Telefonszám<input type="tel" autocomplete="tel"></label>
+        <label>E-mail<input type="email" autocomplete="email"></label>
+        <label>Telepítési hely jellege
+          <select><option value="">Válasszon</option><option>Családi ház</option><option>Panellakás</option><option>Iroda</option><option>Egyéb</option></select>
+        </label>
+        <button class="gomb" type="button" id="kuldes">Ajánlatot kérek</button>
+        <p class="jelzes" id="jelzes" aria-live="polite">Mintaoldal: az&nbsp;űrlap még nem küld üzenetet.</p>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="keret">
+    <span>© A-Klima Kft.</span>
+    <span>Érd, Ipartelep · +36&nbsp;70&nbsp;243&nbsp;6998</span>
+    <p class="halkabb">Mintaoldal, nem élő weboldal.<br>Készítette: Klima Zsolt · <a href="https://onlinekatapultstudio.hu" target="_blank" rel="noopener">onlinekatapultstudio.hu</a></p>
+  </div>
+</footer>
+
+<script src="kozos.js"></script>
+<script src="adat/adat.js"></script>
+<script src="klimakereso.js"></script>
+</body>
+</html>
